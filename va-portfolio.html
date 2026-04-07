@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Virtual Assistant and Social Media Support portfolio of MC Jareld Barra Tamunday." />
+    <meta property="og:title" content="MC Jareld Tamunday | VA Portfolio" />
+    <meta property="og:description" content="Virtual Assistant (Entry-Level) • Admin Support • Data Entry • Social Media Support" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/thumbnail.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MC Jareld Tamunday | VA Portfolio" />
+    <meta name="twitter:description" content="Virtual Assistant (Entry-Level) • Admin Support • Data Entry • Social Media Support" />
+    <meta name="twitter:image" content="assets/thumbnail.svg" />
+    <title>MC Jareld Tamunday | VA Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+          radial-gradient(circle at 20% 30%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+          radial-gradient(circle at 80% 70%, rgba(118, 75, 162, 0.15) 0%, transparent 50%),
+          radial-gradient(circle at 40% 80%, rgba(240, 147, 251, 0.1) 0%, transparent 50%);
+        animation: gradientMove 15s ease-in-out infinite;
+      }
+      @keyframes gradientMove {
+        0%, 100% { 
+          transform: translateX(0) translateY(0) scale(1);
+          opacity: 1;
+        }
+        33% { 
+          transform: translateX(30px) translateY(-30px) scale(1.1);
+          opacity: 0.8;
+        }
+        66% { 
+          transform: translateX(-20px) translateY(20px) scale(0.9);
+          opacity: 0.9;
+        }
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(80px) scale(0.95);
+        transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      .service-card.reveal,
+      .skill-item.reveal,
+      .sample-card.reveal {
+        opacity: 0;
+        transform: translateY(80px) scale(0.95);
+        transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .service-card.reveal.active,
+      .skill-item.reveal.active,
+      .sample-card.reveal.active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+      .service-card:nth-child(1) { transition-delay: 0s; }
+      .service-card:nth-child(2) { transition-delay: 0.08s; }
+      .service-card:nth-child(3) { transition-delay: 0.16s; }
+      .skill-item:nth-child(1) { transition-delay: 0s; }
+      .skill-item:nth-child(2) { transition-delay: 0.06s; }
+      .skill-item:nth-child(3) { transition-delay: 0.12s; }
+      .skill-item:nth-child(4) { transition-delay: 0.18s; }
+      .skill-item:nth-child(5) { transition-delay: 0.24s; }
+      .sample-card:nth-child(1) { transition-delay: 0s; }
+      .sample-card:nth-child(2) { transition-delay: 0.08s; }
+      .sample-card:nth-child(3) { transition-delay: 0.16s; }
+      
+      /* Loading animation */
+      .loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--color-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+      }
+      .loader.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .loader-circle {
+        width: 50px;
+        height: 50px;
+        border: 3px solid var(--color-border);
+        border-top-color: var(--color-primary);
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+      
+      /* Cursor glow effect */
+      .cursor-glow {
+        position: fixed;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: transform 0.1s ease;
+      }
+      
+      /* Auto-hiding navbar */
+      .site-header {
+        transition: transform 0.3s ease;
+      }
+      .site-header.hidden {
+        transform: translateY(-100%);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Loading animation -->
+    <div class="loader" id="loader">
+      <div class="loader-circle"></div>
+    </div>
+    
+    <!-- Cursor glow -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+    
+    <header class="site-header" id="top">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Go to top">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-text">MCJ</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navMenu">
+            <span class="sr-only">Toggle menu</span>
+            <span class="nav-toggle-bars" aria-hidden="true"></span>
+          </button>
+
+          <div class="nav-menu" id="navMenu">
+            <a class="nav-link" href="index.html">Web Portfolio</a>
+            <a class="nav-link" href="#about">About</a>
+            <a class="nav-link" href="#services">Services</a>
+            <a class="nav-link" href="#skills">Skills</a>
+            <a class="nav-link" href="#samples">Samples</a>
+            <a class="nav-link" href="#contact">Contact</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow">Virtual Assistant (Entry-Level) • Admin Support • Data Entry • Social Media Support</p>
+            <h1 class="hero-title">
+              Hi, I'm <span class="gradient">MC Jareld Barra Tamunday</span>.
+            </h1>
+            <p class="hero-subtitle">
+              I help clients stay organized through accurate data entry, internet research, document formatting, and reliable remote admin support.
+              I can also assist with basic social media content support (captions, content calendar, posting assistance) while learning your SOPs.
+            </p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#samples">View Samples</a>
+              <a class="btn btn-ghost" href="index.html">Web Portfolio</a>
+              <a class="btn btn-ghost" href="#contact">Contact</a>
+            </div>
+            <div class="hero-social" aria-label="Social links">
+              <a class="social-link" href="https://www.facebook.com/mcccieyyy" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a class="social-link" href="https://www.instagram.com/mcieyy_" target="_blank" rel="noopener noreferrer">Instagram</a>
+            </div>
+            <div class="hero-badges" aria-label="Quick highlights">
+              <div class="badge">Data Entry</div>
+              <div class="badge">Google Docs</div>
+              <div class="badge">Google Sheets</div>
+              <div class="badge">Email Support</div>
+              <div class="badge">Internet Research</div>
+              <div class="badge">Time Management</div>
+            </div>
+          </div>
+
+          <div class="hero-card" aria-label="Profile">
+            <div class="profile">
+              <img
+                class="profile-img"
+                src="assets/profile.jpg"
+                alt="Portrait of MC Jareld Barra Tamunday"
+                width="320"
+                height="320"
+              />
+              <div class="profile-meta">
+                <div class="profile-name">MC Jareld Tamunday</div>
+                <div class="profile-role">Virtual Assistant (Entry-Level) • From the Philippines</div>
+              </div>
+            </div>
+            <div class="profile-stats" aria-label="Stats">
+              <div class="stat">
+                <div class="stat-num">WFH</div>
+                <div class="stat-label">Remote-ready</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num">Detail</div>
+                <div class="stat-label">Focused</div>
+              </div>
+              <div class="stat">
+                <div class="stat-num">Fast</div>
+                <div class="stat-label">Learner</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container">
+          <div class="section-head">
+            <h2>About</h2>
+            <p>
+              I’m an IT student based in the Philippines and I’m looking for an entry-level remote role where I can support day-to-day operations.
+              I value clear communication, consistent quality, and learning quickly.
+            </p>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>What I can help with</h3>
+              <p>
+                Data entry, spreadsheet updates, online research, document formatting, email support, file organization, and basic content support
+                for social media.
+              </p>
+            </div>
+            <div class="card">
+              <h3>How I work</h3>
+              <p>
+                I follow instructions carefully, ask clarifying questions when needed, and provide simple progress updates. I use checklists
+                to stay on track and double-check details to avoid mistakes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="services">
+        <div class="container">
+          <div class="section-head">
+            <h2>Services</h2>
+            <p>Support I can provide as an entry-level Virtual Assistant (trainable and improving).</p>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <h3>Admin Support</h3>
+              <p>Email support, document formatting, file organization, and task follow-ups.</p>
+            </div>
+            <div class="card">
+              <h3>Data Entry</h3>
+              <p>Spreadsheet updates, data cleanup, accuracy checks, and consistent formatting.</p>
+            </div>
+            <div class="card">
+              <h3>Social Media Support</h3>
+              <p>Basic content calendar, caption writing assistance, and posting support based on your brand guidelines.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="container">
+          <div class="section-head">
+            <h2>Skills</h2>
+            <p>Skills relevant to Virtual Assistant / Admin Support / Social Media support work.</p>
+          </div>
+
+          <div class="skills">
+            <div class="skill">
+              <div class="skill-title">Data Entry (Accuracy)</div>
+              <div class="skill-bar" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+                <div class="skill-bar-fill" style="--w: 70%"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="skill-title">Google Docs / Formatting</div>
+              <div class="skill-bar" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+                <div class="skill-bar-fill" style="--w: 65%"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="skill-title">Google Sheets (Basics)</div>
+              <div class="skill-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                <div class="skill-bar-fill" style="--w: 60%"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="skill-title">Internet Research</div>
+              <div class="skill-bar" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+                <div class="skill-bar-fill" style="--w: 65%"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="skill-title">Communication</div>
+              <div class="skill-bar" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+                <div class="skill-bar-fill" style="--w: 65%"></div>
+              </div>
+            </div>
+
+            <div class="skill">
+              <div class="skill-title">Time Management</div>
+              <div class="skill-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+                <div class="skill-bar-fill" style="--w: 60%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="note">
+            Tip: Replace the percentages and add your real tool list anytime.
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="samples">
+        <div class="container">
+          <div class="section-head">
+            <h2>Samples</h2>
+            <p>
+              Add your real links here (Google Drive / Canva / Google Docs). If you don’t have samples yet, you can upload practice samples
+              and update these links.
+            </p>
+          </div>
+
+          <div class="projects">
+            <article class="project card">
+              <div class="project-top">
+                <h3 class="project-title">Social Media Content Samples</h3>
+                <div class="project-tags">
+                  <span class="tag">Captions</span>
+                  <span class="tag">Posts</span>
+                  <span class="tag">Brand voice</span>
+                </div>
+              </div>
+              <p class="project-desc">Sample post designs and caption sets for different tones and audiences.</p>
+              <div class="project-actions">
+                <a class="btn btn-small btn-primary" href="va-samples-social.html" target="_blank">View Samples</a>
+              </div>
+            </article>
+
+            <article class="project card">
+              <div class="project-top">
+                <h3 class="project-title">Content Calendar (Google Sheets)</h3>
+                <div class="project-tags">
+                  <span class="tag">Planning</span>
+                  <span class="tag">Scheduling</span>
+                </div>
+              </div>
+              <p class="project-desc">A simple weekly/monthly posting plan with topics, captions, and status tracking.</p>
+              <div class="project-actions">
+                <a class="btn btn-small btn-primary" href="va-samples-calendar.html" target="_blank">View Calendar</a>
+              </div>
+            </article>
+
+            <article class="project card">
+              <div class="project-top">
+                <h3 class="project-title">Admin Support Work Samples</h3>
+                <div class="project-tags">
+                  <span class="tag">Docs</span>
+                  <span class="tag">Research</span>
+                  <span class="tag">Data</span>
+                </div>
+              </div>
+              <p class="project-desc">Examples of formatted documents, research summaries, and spreadsheet organization.</p>
+              <div class="project-actions">
+                <a class="btn btn-small btn-primary" href="va-samples-admin.html" target="_blank">View Samples</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="container">
+          <div class="section-head">
+            <h2>Contact</h2>
+            <p>If you need remote admin support, data entry help, or basic social media support, feel free to message me.</p>
+          </div>
+
+          <div class="card contact-card">
+            <div class="contact-grid">
+              <div>
+                <div class="contact-label">Name</div>
+                <div class="contact-value">MC Jareld Barra Tamunday</div>
+              </div>
+              <div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value">
+                  <a href="mailto:mcjareld123@gmail.com">mcjareld123@gmail.com</a>
+                </div>
+              </div>
+              <div>
+                <div class="contact-label">Location</div>
+                <div class="contact-value">Balanga City, Bataan, Philippines • From the Philippines</div>
+              </div>
+              <div>
+                <div class="contact-label">Social</div>
+                <div class="contact-value">
+                  <a href="https://www.facebook.com/mcccieyyy" target="_blank" rel="noopener noreferrer">Facebook</a>
+                  <span class="sep">•</span>
+                  <a href="https://www.instagram.com/mcieyy_" target="_blank" rel="noopener noreferrer">Instagram</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">© <span id="year"></span> MC Jareld Tamunday</div>
+        <a class="footer-right" href="#top">Back to top</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+      // Loading animation
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          document.getElementById('loader').classList.add('hidden');
+        }, 500);
+      });
+      
+      // Cursor glow effect
+      const cursorGlow = document.getElementById('cursorGlow');
+      document.addEventListener('mousemove', (e) => {
+        cursorGlow.style.left = e.clientX + 'px';
+        cursorGlow.style.top = e.clientY + 'px';
+      });
+      
+      // Auto-hiding navbar
+      let lastScroll = 0;
+      const header = document.querySelector('.site-header');
+      
+      window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        
+        if (currentScroll > lastScroll && currentScroll > 100) {
+          header.classList.add('hidden');
+        } else {
+          header.classList.remove('hidden');
+        }
+        
+        lastScroll = currentScroll;
+      });
+      
+      const revealElements = document.querySelectorAll('.service-card, .skill-item, .sample-card');
+      
+      const revealOnScroll = () => {
+        revealElements.forEach(element => {
+          const elementTop = element.getBoundingClientRect().top;
+          const windowHeight = window.innerHeight;
+          const revealPoint = windowHeight * 0.85;
+          
+          if (elementTop < revealPoint) {
+            element.classList.add('reveal', 'active');
+          }
+        });
+      };
+      
+      const hero = document.querySelector('.hero');
+      window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        if (hero) {
+          hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+        }
+      });
+      
+      window.addEventListener('scroll', revealOnScroll, { passive: true });
+      window.addEventListener('load', revealOnScroll);
+    </script>
+  </body>
+</html>
